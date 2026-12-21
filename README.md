@@ -1,3 +1,6 @@
+# Task-flow
+Task Management app
+
 # TaskFlow
 
 Project and task management dashboard built to demonstrate React with best practices.
