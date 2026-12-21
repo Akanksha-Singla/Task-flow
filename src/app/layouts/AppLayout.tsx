@@ -6,24 +6,30 @@ import {
   FolderKanban,
   LayoutDashboard,
   ListChecks,
+  LogOut,
   Menu,
   Settings,
+  UserCog,
   Users,
   X,
   type LucideIcon,
 } from 'lucide-react'
+import { useCurrentUser, useLogout } from '@/features/auth/hooks/useAuth'
+import { usePermission } from '@/features/auth/hooks/usePermission'
+import type { Action } from '@/features/auth/utils/permissions'
 import { ErrorState } from '@/shared/components/common/ErrorState'
 import { cn } from '@/shared/lib/cn'
 
-type NavItem = { to: string; label: string; icon: LucideIcon }
+// `requires` is a permission: items with it only show for users who pass can(user, requires).
+type NavItem = { to: string; label: string; icon: LucideIcon; requires?: Action }
 
-// Day 2 filters this list by the logged-in user's role.
 const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
   { to: '/tasks', label: 'Tasks', icon: ListChecks },
   { to: '/board', label: 'Kanban board', icon: CheckSquare },
   { to: '/team', label: 'Team', icon: Users },
+  { to: '/team/manage', label: 'Manage team', icon: UserCog, requires: 'team:manage' },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
@@ -35,6 +41,10 @@ export function AppLayout() {
   // Local UI state: only this component cares whether the mobile menu is open.
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  const user = useCurrentUser()
+  const logout = useLogout()
+  const allowed = usePermission()
+  const visibleNav = NAV_ITEMS.filter((item) => !item.requires || allowed(item.requires))
 
   return (
     <div className="flex min-h-screen">
@@ -52,10 +62,11 @@ export function AppLayout() {
           TaskFlow
         </div>
         <nav aria-label="Main" className="flex flex-col gap-0.5">
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {visibleNav.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
+              end
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
                 cn(
@@ -69,6 +80,21 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
+
+        <div className="mt-auto space-y-2 pt-6">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+            <p className="font-medium text-white">{user?.name}</p>
+            <p className="text-xs capitalize text-slate-400">{user?.role}</p>
+          </div>
+          <button
+            type="button"
+            onClick={logout}
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-indigo-300"
+          >
+            <LogOut className="h-[18px] w-[18px]" aria-hidden="true" />
+            Log out
+          </button>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">

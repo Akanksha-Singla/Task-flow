@@ -1,6 +1,3 @@
-# Task-flow
-Task Management app
-
 # TaskFlow
 
 Project and task management dashboard built to demonstrate React with best practices.
@@ -16,6 +13,23 @@ npm start        # resets the database, then runs JSON Server (3001) and Vite (5
 Or in two terminals: `npm run api` and `npm run dev`. `npm run api:reset` restores the seed data.
 
 JSON Server is pinned to 0.17.4 on purpose: v1 changed the pagination and filter syntax this app uses.
+
+## Demo accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@demo.dev | admin123 |
+| User | rahul@demo.dev | user123 |
+
+Login is demo-only: JSON Server cannot verify passwords, so the browser compares them. A real app does this on the server.
+
+## Day 2 status
+
+- Redux Toolkit store with an `auth` slice; the session is saved to `localStorage` (never the password)
+- Login page, logout (clears the query cache), redirect back to the page you were trying to open
+- `ProtectedRoute` guards routes by login and role; users get a 403 page inside the layout
+- `can(user, action, context)` is the single permission check; `usePermission` and `<Can>` use it
+- Sidebar items depend on role (Manage team is Admin-only)
 
 ## Day 1 status
 

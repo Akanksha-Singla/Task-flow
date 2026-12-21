@@ -1,8 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
+import { Provider } from 'react-redux'
+import { store } from './store'
 
 /**
- * All app-wide providers in one place. Day 2 adds the Redux <Provider> here.
+ * All app-wide providers in one place.
+ * Redux Provider is outermost: client state (who is logged in) is needed everywhere.
  * The QueryClient is created inside useState so it is created once per app, not on every render.
  */
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -13,13 +16,15 @@ export function AppProviders({ children }: { children: ReactNode }) {
           queries: {
             staleTime: 30_000, // data counts as fresh for 30s, so quick page switches do not refetch
             retry: 1, // one automatic retry, then show the error state
-            refetchOnWindowFocus: false,//Normally, React Query might refetch stale queries when the browser tab becomes active again.
-                                        //This setting disables that behavior.
-
+            refetchOnWindowFocus: false,
           },
         },
       }),
   )
-  //Any descendant component can then use React Query hooks
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+
+  return (
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </Provider>
+  )
 }
