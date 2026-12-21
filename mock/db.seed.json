@@ -1,0 +1,64 @@
+{
+  "users": [
+    { "id": "u1", "name": "Priya Menon", "email": "admin@demo.dev", "password": "admin123", "role": "admin", "jobTitle": "Engineering Manager" },
+    { "id": "u2", "name": "Rahul Verma", "email": "rahul@demo.dev", "password": "user123", "role": "user", "jobTitle": "Frontend Developer" },
+    { "id": "u3", "name": "Neha Kulkarni", "email": "neha@demo.dev", "password": "user123", "role": "user", "jobTitle": "Backend Developer" },
+    { "id": "u4", "name": "Arjun Rao", "email": "arjun@demo.dev", "password": "user123", "role": "user", "jobTitle": "QA Engineer" }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Payments Revamp",
+      "description": "Rebuild checkout, refunds and invoicing.",
+      "status": "active",
+      "startDate": "2026-11-01",
+      "deadline": "2027-01-15",
+      "memberIds": ["u1", "u2", "u3", "u4"],
+      "createdAt": "2026-11-01T09:00:00Z"
+    },
+    {
+      "id": "p2",
+      "name": "Mobile App",
+      "description": "Task tracking for the team on the go.",
+      "status": "on_hold",
+      "startDate": "2026-11-15",
+      "deadline": "2027-02-28",
+      "memberIds": ["u1", "u2"],
+      "createdAt": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "p3",
+      "name": "Company Website",
+      "description": "New marketing site and careers page.",
+      "status": "completed",
+      "startDate": "2026-10-01",
+      "deadline": "2026-12-02",
+      "memberIds": ["u1", "u3"],
+      "createdAt": "2026-10-01T09:00:00Z"
+    }
+  ],
+  "tasks": [
+    { "id": "t1", "projectId": "p1", "assigneeId": "u2", "title": "Build checkout form", "description": "Address and card steps with validation.", "status": "in_progress", "priority": "high", "priorityRank": 3, "dueDate": "2026-12-14", "createdAt": "2026-11-20T10:00:00Z", "updatedAt": "2026-12-14T08:15:00Z" },
+    { "id": "t2", "projectId": "p1", "assigneeId": "u3", "title": "Refund flow", "description": "Full and partial refunds from the admin panel.", "status": "assigned", "priority": "critical", "priorityRank": 4, "dueDate": "2026-12-22", "createdAt": "2026-11-22T10:00:00Z", "updatedAt": "2026-11-22T10:00:00Z" },
+    { "id": "t3", "projectId": "p1", "assigneeId": "u4", "title": "Payment retries", "description": "Retry failed payments with backoff.", "status": "review", "priority": "medium", "priorityRank": 2, "dueDate": "2026-12-23", "createdAt": "2026-11-23T10:00:00Z", "updatedAt": "2026-12-15T11:00:00Z" },
+    { "id": "t4", "projectId": "p1", "assigneeId": "u3", "title": "Invoice schema", "description": "Tables and migrations for invoices.", "status": "done", "priority": "low", "priorityRank": 1, "dueDate": "2026-12-10", "createdAt": "2026-11-05T10:00:00Z", "updatedAt": "2026-12-09T16:30:00Z" },
+    { "id": "t5", "projectId": "p1", "assigneeId": "u2", "title": "API error states", "description": "Consistent error messages across the checkout.", "status": "planning", "priority": "medium", "priorityRank": 2, "dueDate": "2026-12-18", "createdAt": "2026-11-25T10:00:00Z", "updatedAt": "2026-12-12T09:00:00Z" },
+    { "id": "t6", "projectId": "p1", "assigneeId": "u2", "title": "Card validation", "description": "Luhn check and expiry validation.", "status": "in_progress", "priority": "high", "priorityRank": 3, "dueDate": "2026-12-21", "createdAt": "2026-11-26T10:00:00Z", "updatedAt": "2026-12-16T10:20:00Z" },
+    { "id": "t7", "projectId": "p1", "assigneeId": "u4", "title": "Webhook logging", "description": "Log every payment provider webhook.", "status": "assigned", "priority": "low", "priorityRank": 1, "dueDate": "2026-12-29", "createdAt": "2026-12-01T10:00:00Z", "updatedAt": "2026-12-01T10:00:00Z" },
+    { "id": "t8", "projectId": "p1", "assigneeId": "u3", "title": "Receipt emails", "description": "Send a receipt after each successful payment.", "status": "review", "priority": "medium", "priorityRank": 2, "dueDate": "2026-12-20", "createdAt": "2026-11-28T10:00:00Z", "updatedAt": "2026-12-17T14:00:00Z" },
+    { "id": "t9", "projectId": "p1", "assigneeId": "u4", "title": "Fraud checks", "description": "Flag suspicious payments for manual review.", "status": "planning", "priority": "high", "priorityRank": 3, "dueDate": "2026-12-16", "createdAt": "2026-11-29T10:00:00Z", "updatedAt": "2026-12-10T09:00:00Z" },
+    { "id": "t10", "projectId": "p1", "assigneeId": "u3", "title": "Payment docs", "description": "API documentation for the payments module.", "status": "done", "priority": "low", "priorityRank": 1, "dueDate": "2026-12-12", "createdAt": "2026-11-10T10:00:00Z", "updatedAt": "2026-12-11T17:00:00Z" },
+    { "id": "t11", "projectId": "p2", "assigneeId": "u2", "title": "Profile page", "description": "Profile screen with avatar and settings.", "status": "assigned", "priority": "low", "priorityRank": 1, "dueDate": "2026-12-21", "createdAt": "2026-11-18T10:00:00Z", "updatedAt": "2026-11-18T10:00:00Z" },
+    { "id": "t12", "projectId": "p2", "assigneeId": "u2", "title": "Push notifications", "description": "Notify users when a task is assigned.", "status": "planning", "priority": "medium", "priorityRank": 2, "dueDate": "2027-01-10", "createdAt": "2026-11-20T10:00:00Z", "updatedAt": "2026-11-20T10:00:00Z" },
+    { "id": "t13", "projectId": "p2", "assigneeId": "u1", "title": "Release checklist", "description": "App store release steps and owners.", "status": "in_progress", "priority": "medium", "priorityRank": 2, "dueDate": "2026-12-26", "createdAt": "2026-11-21T10:00:00Z", "updatedAt": "2026-12-05T10:00:00Z" },
+    { "id": "t14", "projectId": "p3", "assigneeId": "u3", "title": "Landing page", "description": "Hero, features and pricing sections.", "status": "done", "priority": "medium", "priorityRank": 2, "dueDate": "2026-11-20", "createdAt": "2026-10-05T10:00:00Z", "updatedAt": "2026-11-19T12:00:00Z" },
+    { "id": "t15", "projectId": "p3", "assigneeId": "u3", "title": "Careers page", "description": "Open roles list and application form.", "status": "done", "priority": "low", "priorityRank": 1, "dueDate": "2026-11-28", "createdAt": "2026-10-10T10:00:00Z", "updatedAt": "2026-11-27T12:00:00Z" }
+  ],
+  "activities": [
+    { "id": "a1", "actorId": "u3", "type": "task_status_changed", "projectId": "p1", "taskId": "t8", "meta": { "from": "in_progress", "to": "review" }, "createdAt": "2026-12-17T14:00:00Z" },
+    { "id": "a2", "actorId": "u2", "type": "task_status_changed", "projectId": "p1", "taskId": "t6", "meta": { "from": "planning", "to": "in_progress" }, "createdAt": "2026-12-16T10:20:00Z" },
+    { "id": "a3", "actorId": "u4", "type": "task_status_changed", "projectId": "p1", "taskId": "t3", "meta": { "from": "in_progress", "to": "review" }, "createdAt": "2026-12-15T11:00:00Z" },
+    { "id": "a4", "actorId": "u1", "type": "task_assigned", "projectId": "p1", "taskId": "t2", "meta": { "to": "u3" }, "createdAt": "2026-11-22T10:00:00Z" },
+    { "id": "a5", "actorId": "u3", "type": "task_status_changed", "projectId": "p1", "taskId": "t4", "meta": { "from": "review", "to": "done" }, "createdAt": "2026-12-09T16:30:00Z" }
+  ]
+}
