@@ -19,3 +19,5 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   on_hold: 'On hold',
   completed: 'Completed',
 }
+
+export const PROJECT_STATUSES = ['planned', 'active', 'on_hold', 'completed'] as const satisfies readonly ProjectStatus[]

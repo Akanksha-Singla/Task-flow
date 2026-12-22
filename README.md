@@ -23,6 +23,15 @@ JSON Server is pinned to 0.17.4 on purpose: v1 changed the pagination and filter
 
 Login is demo-only: JSON Server cannot verify passwords, so the browser compares them. A real app does this on the server.
 
+## Day 3 status
+
+- Projects CRUD: create, edit and delete without a page reload (TanStack Query mutations + `invalidateQueries`)
+- Project form uses React Hook Form with a Zod schema (`features/projects/schemas`); the form type comes from `z.infer`
+- `Modal` renders through a portal (Escape, backdrop click, focus restore); `useConfirm()` is a Promise-based confirm dialog built on Context + `useReducer`
+- Project details page with progress, members and a read-only task table; 404 for a missing project, 403 for a non-member
+- Role rules: only Admins see New / Edit / Delete; a User sees only projects they are a member of
+- Deleting a project also deletes its tasks and activity entries (JSON Server `_dependent`)
+
 ## Day 2 status
 
 - Redux Toolkit store with an `auth` slice; the session is saved to `localStorage` (never the password)
