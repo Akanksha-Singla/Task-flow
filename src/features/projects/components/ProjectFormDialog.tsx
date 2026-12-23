@@ -1,5 +1,6 @@
 import { ErrorState } from '@/shared/components/common/ErrorState'
 import { Modal } from '@/shared/components/ui/Modal'
+import { toInputDate } from '@/shared/lib/date'
 import { useUsers } from '@/features/team/hooks/useUsers'
 import { useCreateProject, useUpdateProject } from '../hooks/useProjects'
 import type { ProjectFormValues } from '../schemas/project.schema'
@@ -10,11 +11,6 @@ type ProjectFormDialogProps = {
   /** Pass a project to edit it; leave undefined to create a new one. */
   project?: Project
   onClose: () => void
-}
-
-function toInputDate(date: Date): string {
-  const offsetMs = date.getTimezoneOffset() * 60_000
-  return new Date(date.getTime() - offsetMs).toISOString().slice(0, 10)
 }
 
 function buildDefaults(project?: Project): ProjectFormValues {

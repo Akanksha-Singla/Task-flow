@@ -1,11 +1,14 @@
-import { ArrowLeft, CalendarDays, Pencil, Trash2 } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ApiError } from '@/config/api-client'
 import { Can } from '@/features/auth/components/Can'
 import { useCurrentUser } from '@/features/auth/hooks/useAuth'
 import { useProjectTasks } from '@/features/tasks/hooks/useTasks'
-import { TASK_PRIORITY_LABEL, TASK_STATUS_LABEL } from '@/features/tasks/types/task.types'
+import { TaskFormDialog } from '@/features/tasks/components/TaskFormDialog'
+import { TaskTable } from '@/features/tasks/components/TaskTable'
+import { useDeleteTaskFlow } from '@/features/tasks/hooks/useDeleteTaskFlow'
+import type { Task } from '@/features/tasks/types/task.types'
 import { useUsers } from '@/features/team/hooks/useUsers'
 import { EmptyState } from '@/shared/components/common/EmptyState'
 import { ErrorState } from '@/shared/components/common/ErrorState'
@@ -29,6 +32,9 @@ export function ProjectDetailsPage() {
   const users = useUsers()
   const { requestDelete, isDeleting, deleteError } = useDeleteProjectFlow()
   const [editing, setEditing] = useState(false)
+  const { requestDelete: requestDeleteTask, deleteError: taskDeleteError } = useDeleteTaskFlow()
+  /** null = closed, 'create' = new task in this project, Task = editing it. */
+  const [taskDialog, setTaskDialog] = useState<null | 'create' | Task>(null)
 
   if (project.isPending) return <Skeleton className="h-64 w-full" />
 
@@ -108,39 +114,41 @@ export function ProjectDetailsPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold">Tasks</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-semibold">Tasks</h2>
+          <Can action="task:create">
+            <Button variant="secondary" onClick={() => setTaskDialog('create')}>
+              <Plus className="h-4 w-4" aria-hidden="true" /> Add task
+            </Button>
+          </Can>
+        </div>
+        {taskDeleteError && (
+          <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">
+            Could not delete the task: {taskDeleteError.message}
+          </p>
+        )}
         {tasks.isPending && <Skeleton className="h-32 w-full" />}
         {tasks.isError && <ErrorState message={tasks.error.message} onRetry={() => void tasks.refetch()} />}
         {tasks.data && tasks.data.length === 0 && (
-          <EmptyState title="No tasks yet" description="Tasks for this project will be listed here. Task creation arrives on Day 4." />
+          <EmptyState title="No tasks yet" description="Add the first task to get this project moving." />
         )}
-        {tasks.data && tasks.data.length > 0 && (
-          <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-            <table className="w-full min-w-[560px] text-left">
-              <thead className="border-b border-line text-sm text-slate-600">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Task</th>
-                  <th className="px-4 py-3 font-medium">Assignee</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                  <th className="px-4 py-3 font-medium">Priority</th>
-                  <th className="px-4 py-3 font-medium">Due</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tasks.data.map((task) => (
-                  <tr key={task.id} className="border-b border-slate-100 last:border-0">
-                    <td className="px-4 py-3 font-medium">{task.title}</td>
-                    <td className="px-4 py-3">{nameOf(task.assigneeId)}</td>
-                    <td className="px-4 py-3">{TASK_STATUS_LABEL[task.status]}</td>
-                    <td className="px-4 py-3">{TASK_PRIORITY_LABEL[task.priority]}</td>
-                    <td className="px-4 py-3">{formatDate(task.dueDate)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        {tasks.data && tasks.data.length > 0 && users.data && (
+          <TaskTable
+            tasks={tasks.data}
+            members={users.data}
+            onEdit={setTaskDialog}
+            onDelete={(task) => void requestDeleteTask(task)}
+          />
         )}
       </section>
+
+      {taskDialog !== null && (
+        <TaskFormDialog
+          task={taskDialog === 'create' ? undefined : taskDialog}
+          defaultProjectId={data.id}
+          onClose={() => setTaskDialog(null)}
+        />
+      )}
 
       {editing && <ProjectFormDialog project={data} onClose={() => setEditing(false)} />}
     </div>

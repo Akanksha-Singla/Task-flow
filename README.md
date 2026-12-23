@@ -23,6 +23,15 @@ JSON Server is pinned to 0.17.4 on purpose: v1 changed the pagination and filter
 
 Login is demo-only: JSON Server cannot verify passwords, so the browser compares them. A real app does this on the server.
 
+## Day 4 status
+
+- Tasks CRUD: Tasks page (all tasks you may see), "Add task" on a project page, edit and delete from both
+- One `TaskFormDialog` for create and edit; Zod schema in `features/tasks/schemas`; assignee choices follow the selected project's members
+- Roles: Admin creates, deletes, reassigns and edits any task; a User can edit only tasks assigned to them (status, priority, due date, text) and cannot move or reassign them
+- `priorityRank` (1 to 4) is saved with every task so JSON Server can sort by priority on Day 5
+- Any task change refreshes the task list, the project page and the project progress bars (`invalidateQueries` on the `tasks` key)
+- Note: JSON Server has no server-side rules, so permissions are enforced in the UI and in the submit handler only; a real backend must enforce them too
+
 ## Day 3 status
 
 - Projects CRUD: create, edit and delete without a page reload (TanStack Query mutations + `invalidateQueries`)

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/features/auth/hooks/useAuth'
-import { taskKeys } from '@/features/tasks/hooks/useTasks'
+import { taskKeys } from '@/features/tasks/api/tasks.keys'
 import { projectsApi } from '../api/projects.api'
 import { projectKeys } from '../api/projects.keys'
 import type { ProjectFormValues } from '../schemas/project.schema'
