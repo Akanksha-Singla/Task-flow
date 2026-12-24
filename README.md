@@ -23,6 +23,15 @@ JSON Server is pinned to 0.17.4 on purpose: v1 changed the pagination and filter
 
 Login is demo-only: JSON Server cannot verify passwords, so the browser compares them. A real app does this on the server.
 
+## Day 5 status
+
+- Tasks page: search by title, filters (status, priority, assignee, project), sorting (due date, priority, title, newest) and pagination (8 per page)
+- Filters live in the URL (`/tasks?status=review&sort=priority&page=2`): refresh, Back and shared links keep the same view; invalid values fall back to defaults
+- JSON Server does the filtering (`title_like`, `_sort`, `_page`, `_limit`, `X-Total-Count`), so only one page is fetched; each filter combination is cached by TanStack Query, and `keepPreviousData` avoids a flash while the next page loads
+- Search is debounced (`useDebouncedValue`): one request after the user pauses typing, not one per keystroke
+- Role rule still applies: a User can only ever query projects they belong to, even with a hand-edited `?project=` link
+- Changing a filter returns to page 1; a page number that no longer exists moves to the last page
+
 ## Day 4 status
 
 - Tasks CRUD: Tasks page (all tasks you may see), "Add task" on a project page, edit and delete from both

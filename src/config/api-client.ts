@@ -16,7 +16,7 @@ export class ApiError extends Error {
 
 type RequestOptions = Omit<RequestInit, 'body'> & { body?: unknown }
 
-export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+async function send(path: string, options: RequestOptions): Promise<Response> {
   const { body, headers, ...rest } = options
 
   let response: Response
@@ -35,5 +35,24 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     throw new ApiError(`Request failed with status ${response.status}`, response.status)
   }
 
+  return response
+}
+
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options)
   return (await response.json()) as T
+}
+
+export interface Page<T> {
+  items: T[]
+  /** Total matches across ALL pages, from JSON Server's X-Total-Count header. */
+  total: number
+}
+
+/** For list endpoints called with _page and _limit: returns the page AND how many items exist in total. */
+export async function apiRequestPage<T>(path: string): Promise<Page<T>> {
+  const response = await send(path, {})
+  const items = (await response.json()) as T[]
+  const total = Number(response.headers.get('X-Total-Count') ?? items.length)
+  return { items, total: Number.isFinite(total) ? total : items.length }
 }
