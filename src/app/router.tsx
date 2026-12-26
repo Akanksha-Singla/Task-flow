@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
-import { DashboardPage } from '@/features/dashboard/pages/DashboardPage'
+import { DashboardRoute } from '@/features/dashboard/pages/DashboardRoute'
 import { BoardPage } from '@/features/kanban/pages/BoardPage'
 import { ProjectDetailsPage } from '@/features/projects/pages/ProjectDetailsPage'
 import { ProjectsPage } from '@/features/projects/pages/ProjectsPage'
@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
         element: <AppLayout />,
         children: [
           { index: true, element: <Navigate to="/dashboard" replace /> },
-          { path: 'dashboard', element: <DashboardPage /> },
+          { path: 'dashboard', element: <DashboardRoute /> },
           { path: 'projects', element: <ProjectsPage /> },
           { path: 'projects/:projectId', element: <ProjectDetailsPage /> },
           { path: 'tasks', element: <TasksPage /> },

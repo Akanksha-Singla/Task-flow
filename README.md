@@ -23,6 +23,15 @@ JSON Server is pinned to 0.17.4 on purpose: v1 changed the pagination and filter
 
 Login is demo-only: JSON Server cannot verify passwords, so the browser compares them. A real app does this on the server.
 
+## Day 6 status
+
+- Two dashboards on one page: the **Admin** sees team-wide numbers (active projects, open tasks, overdue, completion rate, tasks per status and priority, open tasks per person); a **User** sees only their own tasks
+- Both show "due in the next 7 days", overdue tasks and project progress
+- Charts use Recharts (one reusable `BarChartCard`); every chart has a hidden data table for screen readers and tooltips for exact values
+- All numbers come from pure functions in `features/dashboard/utils/stats.ts` and are derived from query data inside one `useMemo`, never stored in state or hardcoded
+- The dashboard route is lazy-loaded (`React.lazy` + `Suspense`), so Recharts is downloaded only when the dashboard opens
+- `npm run api:reset` now shifts the seed dates to "today", so overdue and due-soon lists always look realistic when you demo
+
 ## Day 5 status
 
 - Tasks page: search by title, filters (status, priority, assignee, project), sorting (due date, priority, title, newest) and pagination (8 per page)
